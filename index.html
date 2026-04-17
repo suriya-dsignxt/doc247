@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doc247 | Premium Document View</title>
+    <meta name="description" content="View your document securely on Doc247. High-quality document preview.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">DOC247</div>
+        <a href="doc247.jpg" download class="btn-download">Download Image</a>
+    </header>
+
+    <main>
+        <div class="image-container" id="container">
+            <div class="loading-shimmer" id="shimmer"></div>
+            <img src="doc247.jpg" alt="Document Preview" id="doc-image" style="opacity: 0;">
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 Doc247. All rights reserved.
+    </footer>
+
+    <script>
+        const img = document.getElementById('doc-image');
+        const shimmer = document.getElementById('shimmer');
+        const container = document.getElementById('container');
+
+        img.onload = () => {
+            shimmer.style.display = 'none';
+            img.style.opacity = '1';
+        };
+
+        // Fallback if already loaded
+        if (img.complete) {
+            img.onload();
+        }
+    </script>
+</body>
+</html>
